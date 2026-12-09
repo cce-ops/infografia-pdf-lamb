@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Infografía PDF — Generador Visual{% endblock %}
+{% block header_title %}📊 Infografía PDF — Generador Visual{% endblock %}
+{% block header_sub %}Sube documentos · Genera infografías con IA · Exporta a PNG/HTML{% endblock %}
+{% block extra_head %}
+<style>
+  .dropzone { border: 2px dashed #9ca3af; border-radius: 10px; padding: 26px; text-align: center; background: #fafafa; cursor: pointer; margin-bottom: 12px; }
+  .banner { padding: 8px 12px; border-radius: 8px; margin: 8px 0; font-size: 13px; font-weight: 700; }
+  .banner.ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+  .banner.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .infocard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  select, input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 10px; font-size: 13px; }
+  label { font-size: 12.5px; font-weight: 700; color: #374151; display: block; margin-bottom: 4px; }
+  .row { display:flex;gap:10px;flex-wrap:wrap; }
+  .col { flex:1; }
+</style>
+{% endblock %}
+{% block content %}
+<div id="banner"></div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+    <div>
+      <h2 style="font-size:17px;margin:0">📄 Documento → Infografía visual</h2>
+      <p class="small" style="margin:0">Sube un documento (PDF, Word, texto) o pega una URL. La IA generará una infografía tipo póster.</p>
+    </div>
+    <button class="btn pri" id="btn-generar">Generar infografía con IA</button>
+    <button class="btn sec" id="btn-exportar">Exportar PNG / HTML</button>
+  </div>
+  <p class="small" id="analiza-que">Configura idioma, formato, tema y nivel de detalle antes de generar.</p>
+</div>
+
+<div class="dropzone" id="dropzone">
+  <input type="file" id="file-input" accept=".pdf,.docx,.doc,.txt,.md" />
+  <div style="font-size:15px;font-weight:700">📂 Arrastra documentos o haz clic para seleccionar</div>
+</div>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+  <div class="col" style="flex:1 1 200px">
+    <label>Idioma</label>
+    <select id="idioma">
+      <option>español</option><option>inglés</option><option>catalán</option>
+      <option>gallego</option><option>euskara</option><option>portugués</option>
+      <option>francés</option><option>italiano</option><option>alemán</option>
+      <option>neerlandés</option>
+    </select>
+  </div>
+  <div class="col" style="flex:1 1 200px">
+    <label>Formato</label>
+    <select id="formato">
+      <option>vertical (A4)</option><option>horizontal (16:9)</option><option>cuadrado (1:1)</option>
+    </select>
+  </div>
+  <div class="col" style="flex:1 1 200px">
+    <label>Tema visual</label>
+    <select id="tema">
+      <option>verde</option><option>azul</option><option>morado</option>
+      <option>naranja</option><option>oscuro</option>
+    </select>
+  </div>
+  <div class="col" style="flex:1 1 200px">
+    <label>Nivel de detalle</label>
+    <select id="detalle">
+      <option>medio</option><option>detallado</option><option>exhaustivo</option>
+    </select>
+  </div>
+</div>
+
+<div id="lista-archivos" style="max-height:360px;overflow:auto;margin-top:8px"></div>
+
+<div id="resultado-infografia"></div>
+
+<script>window.sessionToken = {{ session_token|tojson }};</script>
+{% endblock %}
+{% block extra_js %}
+<script src="/static/infografia.js"></script>
+{% endblock %}
