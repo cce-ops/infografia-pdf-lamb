@@ -62,14 +62,14 @@ def _admin_ctx(request: Request, extra: dict | None = None) -> dict:
 
 
 @router.get("/admin", response_class=HTMLResponse)
-def admin_page(request):
+def admin_page(request: Request):
     if not sessions.is_admin(request):
         return RedirectResponse(url="/admin/login", status_code=303)
     return templates.TemplateResponse(request, "admin.html", _admin_ctx(request))
 
 
 @router.post("/admin/settings")
-async def save_settings(request):
+async def save_settings(request: Request):
     if not sessions.is_admin(request):
         return JSONResponse({"error": "no autorizado"}, status_code=401)
     form = await request.form()
@@ -89,14 +89,14 @@ async def save_settings(request):
 # ---------------------------------------------------------------------------
 
 @router.get("/admin/visibility")
-def admin_visibility(request):
+def admin_visibility(request: Request):
     if not sessions.is_admin(request):
         return JSONResponse({"error": "no autorizado"}, status_code=401)
     return JSONResponse(db.list_tool_visibility("", ""))
 
 
 @router.post("/admin/visibility")
-async def admin_set_visibility(request):
+async def admin_set_visibility(request: Request):
     if not sessions.is_admin(request):
         return JSONResponse({"error": "no autorizado"}, status_code=401)
     form = await request.form()
