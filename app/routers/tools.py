@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
@@ -29,10 +29,10 @@ def demo_page(request: Request):
 def tools_page(request: Request):
     try:
         session = sessions.resolve_session(request)
-    except ValueError:
+    except HTTPException:
         from fastapi.responses import HTMLResponse
         return HTMLResponse(
-            "<h1>Sesión no válida</h1><p>Esta herramienta debe abrirse desde Atenea. "
+            "<h1>Sesión no válida</h1><p>Esta herramienta debe abrirse desde el portal del bloque. "
             "Para probarla sin LMS usa <a href='/demo/infografia'>/demo/infografia</a>.</p>",
             status_code=401,
         )

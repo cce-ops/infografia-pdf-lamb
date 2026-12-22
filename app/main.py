@@ -6,7 +6,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from . import db, settings_store
-from .routers import admin, tools
+from . import sso
+from .routers import admin, lti_launch, portal, tools
 
 app = FastAPI(title="Infografía PDF (LAMB)", docs_url=None, redoc_url=None)
 
@@ -23,6 +24,9 @@ def healthz() -> JSONResponse:
 
 
 app.include_router(admin.router)
+app.include_router(lti_launch.router)
+app.include_router(sso.router)
+app.include_router(portal.router)
 app.include_router(tools.router)
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
